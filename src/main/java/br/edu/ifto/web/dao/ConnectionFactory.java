@@ -20,8 +20,9 @@ public class ConnectionFactory {
         String url = "jdbc:postgresql://" + host + ":" + port + "/" + database;
 
         try {
+            Class.forName("org.postgresql.Driver");
             return DriverManager.getConnection(url, user, password);
-        } catch (SQLException e) {
+        } catch (ClassNotFoundException | SQLException e) {
             throw new RuntimeException("Erro ao conectar ao banco de dados", e);
         }
     }
